@@ -1,0 +1,14 @@
+# Środowiska wirtualne
+venv/
+env/
+.env
+
+# Pliki tymczasowe Pythona
+__pycache__/
+*.pyc
+
+# Obejście dla Windowsa (nikt na Linuxie tego nie potrzebuje)
+hadoop/
+
+# Inne śmieci systemowe
+.DS_Store

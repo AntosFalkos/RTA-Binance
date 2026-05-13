@@ -1,0 +1,13 @@
+# Do pobierania danych i wysyłania do Kafki
+websocket-client
+kafka-python
+
+# Do przetwarzania danych
+pyspark==3.5.0
+
+# Do zapisywania do bazy i wizualizacji
+SQLAlchemy
+psycopg2-binary
+streamlit
+pandas
+plotly
