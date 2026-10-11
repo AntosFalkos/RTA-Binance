@@ -1,14 +1,24 @@
-# Środowiska wirtualne
+# Virtual Environments and Secrets
 venv/
 env/
 .env
 
-# Pliki tymczasowe Pythona
+# Python Cache and Compiled Files
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Obejście dla Windowsa (nikt na Linuxie tego nie potrzebuje)
+# Spark Structured Streaming State
+checkpoints/
+
+# Local Hadoop Binaries (Windows Development)
 hadoop/
 
-# Inne śmieci systemowe
+# OS Generated Files
 .DS_Store
+Thumbs.db
+
+# IDE and Editor Configurations
+.vscode/
+.idea/

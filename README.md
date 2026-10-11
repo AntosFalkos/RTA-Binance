@@ -1,52 +1,66 @@
-# 🚀 Real-Time Crypto Analytics Pipeline
+# Real-Time Crypto Analytics Pipeline
 
-## 📌 Project Overview
-This project is a fully functional, end-to-end data pipeline designed to ingest, process, and visualize cryptocurrency transactions from the Binance exchange in real-time. It demonstrates a robust Big Data architecture capable of handling live data streams with high throughput.
+## Project Overview
+A fully functional, end-to-end data engineering pipeline designed to ingest, process, and visualize high-throughput cryptocurrency transactions from the Binance WebSocket API in real-time. This project demonstrates a production-ready stream processing architecture, focusing on low-latency data ingestion, stateful window aggregations, and resilient micro-batching.
 
-## 🏗 System Architecture
-The pipeline is built using a modern Big Data tech stack:
-1. **Data Ingestion:** A Python-based Producer connects to the **Binance WebSocket API**, capturing live BTC/USDT trade ticks.
-2. **Message Broker:** Raw data is streamed directly into an **Apache Kafka** cluster.
-3. **Stream Processing:** **Apache Spark (PySpark Structured Streaming)** consumes data from Kafka, performing real-time aggregations in 1-minute tumbling windows (calculating average price and total volume).
-4. **Storage:** Processed micro-batches are persisted into a **PostgreSQL** database.
-5. **Data Visualization:** An interactive **Streamlit** dashboard (using Plotly) queries the database to display live, updating price and volume charts.
+## System Architecture
+![Architecture_preview](architecture.png)
 
-## 🛠 Tech Stack
-* **Language:** Python 3.11
-* **Streaming:** Apache Kafka, Apache Zookeeper
-* **Processing:** Apache Spark (PySpark)
-* **Database:** PostgreSQL
-* **Infrastructure:** Docker & Docker Compose
+The pipeline utilizes a modern Big Data ecosystem to ensure scalability and data integrity:
+* **Data Ingestion:** A robust Python Producer maintains a persistent connection to the Binance WebSocket, capturing live BTC/USDT tick data.
+* **Message Broker:** Raw events are streamed directly into an Apache Kafka cluster, decoupling ingestion from processing and acting as a fault-tolerant buffer.
+* **Stream Processing:** Apache Spark (PySpark Structured Streaming) consumes the Kafka topics, performing stateful aggregations (calculating average price and total volume) using 1-minute tumbling windows.
+* **Persistence:** Aggregated micro-batches are securely written to a PostgreSQL relational database for fast analytical querying.
+* **Visualization:** An interactive Streamlit dashboard (powered by Plotly) continuously polls the database, providing real-time monitoring of market volatility.
+
+## Fault Tolerance & Engineering Choices
+* **Resilient Ingestion:** The producer includes automated reconnect logic to handle unexpected WebSocket drops or API rate limits.
+* **Exactly-Once Semantics (EOS):** Spark Structured Streaming utilizes checkpointing to ensure data consistency and prevent message loss or duplication during cluster restarts.
+* **Containerization:** The entire infrastructure (Kafka, Zookeeper, Spark environment, DB) is isolated and orchestrated via Docker Compose, guaranteeing zero-configuration replication on any machine.
+
+## Tech Stack
+* **Languages & Core:** Python 3.11, SQL
+* **Streaming & Processing:** Apache Kafka, Apache Zookeeper, Apache Spark (PySpark)
+* **Storage:** PostgreSQL
+* **DevOps & Infra:** Docker, Docker Compose, Git
 * **Frontend:** Streamlit, Plotly, Pandas
 
-## 🏗️ Repository Structure
-* `infrastructure/` - `docker-compose.yml` and environment configurations.
-* `src/` - Modularized Python source code:
-  * `producer.py` - Kafka Producer for Binance API ingestion.
-  * `spark_processor.py` - PySpark streaming logic and DB persistence.
-  * `app.py` - Streamlit dashboard for real-time visualization.
-* `requirements.txt` - Project dependencies.
+## Repository Structure
+- `infrastructure/` - `docker-compose.yml` and environment configurations.
+- `src/` 
+  - `producer.py` - WebSocket client and Kafka producer logic.
+  - `spark_processor.py` - PySpark Structured Streaming logic, windowing, and DB sink.
+  - `app.py` - Streamlit interactive dashboard.
+- `requirements.txt` - Project dependencies.
 
-## 🚀 Quick Start (Local Deployment)
+## Quick Start (Local Deployment)
 
-### 1. Spin up the Infrastructure (Docker)
-Ensure Docker is running and execute:
+**1. Spin up the Infrastructure**
+Start the Kafka cluster and PostgreSQL database via Docker:
 ```bash
 docker-compose up -d
+```
 
-### 2. Install Dependencies
+**2. Install Dependencies**
+```bash
 pip install -r requirements.txt
+```
 
-3. Run the Pipeline (In separate terminals)
+**3. Run the Pipeline**
+Launch the components in separate terminal instances:
 
-Terminal 1 (Data Producer):
+*Terminal 1 (Start the Data Producer):*
+```bash
 python src/producer.py
-
-Terminal 2 (Spark Processing):
+```
+*Terminal 2 (Start Stream Processing):*
+```bash
 python src/spark_processor.py
-
-Terminal 3 (Dashboard):
+```
+*Terminal 3 (Launch the Dashboard):*
+```bash
 streamlit run src/app.py
+```
 
-Dashboard Preview
-The dashboard provides live updates on market trends, allowing users to track volatility and volume spikes as they happen.
+## Dashboard Preview
+![Live Streamlit Dashboard](dashboard_preview.png)
